@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Smart Canteen</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; color: #333; }
+        
+        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .navbar-title { font-size: 24px; font-weight: bold; }
+        .navbar-right { display: flex; gap: 15px; align-items: center; }
+        .user-info { font-size: 14px; }
+        .logout-btn { background: #e74c3c; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; color: white; }
+        
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+        
+        .controls { display: flex; gap: 10px; margin-bottom: 20px; }
+        .controls button { background: white; border: 2px solid #667eea; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 500; transition: 0.3s; }
+        .controls button.active { background: #667eea; color: white; }
+        .controls button:hover { background: #667eea; color: white; }
+        
+        .prediction-card { background: linear-gradient(135deg, #8e44ad 0%, #3498db 100%); color: white; padding: 25px; border-radius: 15px; margin-bottom: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .prediction-header { font-size: 20px; font-weight: bold; margin-bottom: 20px; }
+        .prediction-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .prediction-item { background: rgba(255,255,255,0.15); padding: 15px; border-radius: 10px; }
+        .prediction-label { font-size: 13px; opacity: 0.9; margin-bottom: 5px; }
+        .prediction-value { font-size: 22px; font-weight: bold; }
+        
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .menu-item-image {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+
+.menu-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+
+        .menu-item {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: 0.3s ease;
+            }
+
+
+        .menu-item:hover .menu-item-image img {
+             transform: scale(1.08);
+        }
+        .menu-item-content {
+            padding: 14px 16px;
+        }
+        .menu-item-name { font-weight: bold; font-size: 16px; margin-bottom: 5px; }
+        .menu-item-category { font-size: 12px; color: #999; margin-bottom: 10px; }
+        .menu-item-price { font-size: 18px; font-weight: bold; color: #667eea; }
+        .menu-item-footer { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .stock-badge { font-size: 12px; padding: 4px 10px; border-radius: 20px; }
+        .stock-high { background: #2ecc71; color: white; }
+        .stock-medium { background: #f39c12; color: white; }
+        .stock-low { background: #e74c3c; color: white; }
+        .add-btn { background: #667eea; color: white; padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-weight: 500; transition: 0.3s; }
+        .add-btn:hover { background: #764ba2; }
+        .add-btn:disabled { background: #ccc; cursor: not-allowed; }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; justify-content: center; align-items: center; }
+        .modal.show { display: flex; }
+        .modal-content { background: white; padding: 30px; border-radius: 15px; max-width: 500px; width: 90%; }
+        .modal-header { font-size: 20px; font-weight: bold; margin-bottom: 20px; }
+        
+        .payment-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+        .payment-option { padding: 20px; border: 2px solid #e0e0e0; border-radius: 10px; text-align: center; cursor: pointer; transition: 0.3s; }
+        .payment-option:hover { border-color: #667eea; background: #f9f9f9; }
+        .payment-option.selected { border-color: #667eea; background: #667eea; color: white; }
+        
+        .notification { position: fixed; bottom: -100px; right: 20px; background: #2ecc71; color: white; padding: 15px 20px; border-radius: 8px; transition: 0.3s; z-index: 1000; }
+        .notification.show { bottom: 20px; }
+        .notification-bell { margin-right: 15px; cursor: pointer; position: relative; font-size: 18px; }
+        .notification-bell .badge { position: absolute; top: -8px; right: -10px; background: #e74c3c; color: white; border-radius: 50%; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+        
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+    </style>
+
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-title">🍽️ Smart Canteen</div>
+        <div class="navbar-right">
+            <div class="notification-bell" onclick="openNotifications('student')">
+                🔔 <span id="studentNotifCount" class="badge">0</span>
+            </div>
+            <div class="user-info">Welcome, <span id="userName">Guest</span>! Points: <span id="loyaltyPoints">0</span></div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="controls">
+            <button class="active" onclick="showView('menu')">📋 Menu</button>
+            <button onclick="showView('checkout')">🛒 Checkout</button>
+            <button onclick="showView('orders')">📦 Orders</button>
+            <button onclick="showView('wallet')">👛 Wallet</button>
+            <button onclick="window.location.href='feedback.html'">📝 Feedback</button>
+
+        </div>
+
+        <div class="prediction-card">
+            <div class="prediction-header">🚀 Live Order Workload & ML Prediction</div>
+            <div class="prediction-grid">
+                <div class="prediction-item">
+                    <div class="prediction-label">Crowd Level</div>
+                    <div class="prediction-value" id="crowdLevel">Loading...</div>
+                </div>
+                <div class="prediction-item">
+                    <div class="prediction-label">Estimated Wait</div>
+                    <div class="prediction-value" id="waitTime">--</div>
+                </div>
+                <div class="prediction-item">
+                    <div class="prediction-label">Active Orders</div>
+                    <div class="prediction-value" id="activeOrdersCount">0</div>
+                </div>
+                <div class="prediction-item">
+                    <div class="prediction-label">Predicted (15m / 30m / 60m)</div>
+                    <div class="prediction-value" id="predictedWorkload" style="font-size:16px;">--</div>
+                </div>
+                <div class="prediction-item">
+                    <div class="prediction-label">Next Rush Hour</div>
+                    <div class="prediction-value" id="bestTime" style="font-size:16px;">--</div>
+                </div>
+            </div>
+            <div id="predictionNote" style="margin-top:12px;font-size:12px;opacity:0.9;"></div>
+        </div>
+
+        <div id="menuView" class="view-section active">
+            <h2 style="margin-bottom: 20px;">Today's Menu</h2>
+            <div id="menuGrid" class="menu-grid"></div>
+        </div>
+
+        <div id="checkoutView" class="view-section">
+            <h2 style="margin-bottom: 20px;">Your Cart</h2>
+            <div id="cartItems" style="margin-bottom: 20px;"></div>
+            <div style="margin-bottom: 15px;">
+                <label>Loyalty points to redeem:</label>
+                <input id="redeemPointsInput" type="number" min="0" value="0" style="width:80px; padding:6px; margin-left:8px;" />
+                <button onclick="applyRedeemPoints()" style="padding:8px 12px; margin-left:8px; border-radius:6px; border:none;background:#2ecc71;color:#fff;cursor:pointer;">Apply</button>
+                <div id="loyaltyAppliedMsg" style="font-size:13px; color:#2ecc71; margin-top:8px;"></div>
+            </div>
+            <button onclick="placeOrder()" style="background: #667eea; color: white; padding: 15px 30px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold;">Place Order</button>
+        </div>
+
+        <div id="ordersView" class="view-section">
+    <h2 style="margin-bottom: 20px;">Your Orders</h2>
+
+  <div style="text-align:center;margin-top:20px;">
+
+    <h2 id="orderIdText"></h2>
+
+    <p id="qrTokenText" style="font-weight:bold;"></p>
+
+    <div id="qrCode" style="margin:15px;"></div>
+
+    <button id="downloadQRBtn" onclick="downloadQR()" disabled
+        style="background:#667eea;color:white;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;opacity:0.5;">
+        Download QR
+    </button>
+
+</div>
+    <div id="ordersList"></div>
+</div>
+
+        <div id="walletView" class="view-section">
+            <h2 style="margin-bottom: 10px;">👛 Student Digital Wallet <span style="font-size:13px;background:#f39c12;color:#fff;padding:3px 8px;border-radius:12px;vertical-align:middle;">DEMO WALLET</span></h2>
+            <p style="font-size:13px;color:#666;margin-bottom:18px;">College demonstration wallet using simulated demo credits (not real currency).</p>
+            <div style="background:white;padding:20px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,0.08);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
+                <div>
+                    <div style="font-size:13px;color:#777;">Available Demo-Credit Balance</div>
+                    <div id="walletBalanceDisplay" style="font-size:30px;font-weight:bold;color:#2ecc71;">₹0.00</div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <input id="walletTopupAmount" type="number" min="10" step="10" value="100" style="width:110px;padding:10px;border:1px solid #ddd;border-radius:8px;" />
+                    <button onclick="topupWallet()" style="background:#667eea;color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:600;">+ Add Demo Credits</button>
+                </div>
+            </div>
+            <h3 style="margin-bottom:12px;">Transaction Ledger</h3>
+            <div id="walletTransactionsList" style="background:white;padding:16px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,0.08);">Loading...</div>
+        </div>
+
+        <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Choose Payment Method</div>
+            <div class="payment-methods" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="payment-option" onclick="selectPayment('cash', this)">💰<br>Cash</div>
+                <div class="payment-option" onclick="selectPayment('upi', this)">📱<br>UPI</div>
+                <div class="payment-option" onclick="selectPayment('card', this)">💳<br>Card</div>
+                <div class="payment-option" onclick="selectPayment('wallet', this)">👛<br>Wallet</div>
+                <div class="payment-option" onclick="selectPayment('razorpay', this)">💠<br>Razorpay</div>
+                <div class="payment-option" onclick="selectPayment('demo_online', this)">🧪<br>Demo Online</div>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button onclick="closePaymentModal()" style="background: #e0e0e0; color: #333; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;">Cancel</button>
+                <button onclick="confirmPaymentNow()" style="background: #2ecc71; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="demoPaymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">🧪 Demo Online Payment (Simulation)</div>
+            <p style="font-size:13px;color:#666;margin-bottom:15px;">Simulated payment screen for demonstration only. No real card details, UPI PINs, or OTPs are collected.</p>
+            <div style="background:#f8f9fa;padding:15px;border-radius:8px;margin-bottom:20px;text-align:center;">
+                <div style="font-size:13px;color:#777;">Order Amount</div>
+                <div id="demoPaymentAmount" style="font-size:26px;font-weight:bold;color:#667eea;">₹0.00</div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+                <button onclick="closeDemoPaymentModal()" style="background:#e0e0e0;color:#333;padding:10px 16px;border:none;border-radius:8px;cursor:pointer;">Cancel</button>
+                <button onclick="submitDemoPayment('failed')" style="background:#e74c3c;color:white;padding:10px 16px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;">Simulate Failed Payment</button>
+                <button onclick="submitDemoPayment('success')" style="background:#2ecc71;color:white;padding:10px 16px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;">Simulate Successful Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <div id="notificationsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Notifications</div>
+            <div id="notificationsList" style="max-height: 300px; overflow-y: auto; margin-bottom: 15px;"></div>
+            <div style="display:flex;justify-content:space-between;">
+                <button onclick="markAllNotificationsRead('student')" style="background:#667eea;color:#fff;border:none;padding:8px 12px;border-radius:6px;">Mark all read</button>
+                <button onclick="closeNotifications()" style="background:#e74c3c;color:#fff;border:none;padding:8px 12px;border-radius:6px;">Close</button>
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+let menuItems = [];
+let cart = [];
+let currentUser = JSON.parse(localStorage.getItem("user"));
+let selectedPaymentMethod = null;
+let redeemPoints = 0;
+let currentOrderId = null;
+let currentQrToken = null;
+let currentQrImageUrl = null;
+let isPlacingOrder = false;
+
+window.onload = function () {
+    checkAuth();
+    loadMenu();
+    loadPrediction();
+    fetchNotifications();
+    loadLoyaltyPoints();
+    setInterval(fetchNotifications, 15000);
+    setInterval(loadLoyaltyPoints, 30000);
+    setInterval(loadPrediction, 15000);
+    setInterval(() => {
+        if (document.getElementById('ordersView').classList.contains('active')) {
+            loadOrders();
+        }
+    }, 10000);
+    loadWallet();
+};
+
+function checkAuth() {
+    const user = localStorage.getItem('user');
+    if (user) {
+        try {
+            currentUser = JSON.parse(user);
+            document.getElementById('userName').textContent = currentUser.name;
+            console.log("Logged in as:", currentUser.name, "ID:", currentUser.id);
+        } catch (e) {
+            console.error("Failed to parse user:", e);
+            logout();
+        }
+    } else {
+        console.warn("No user found - redirecting to login");
+        window.location.href = 'login.html';
+    }
+}
+
+async function fetchNotifications() {
+    if (!currentUser?.id) return;
+
+    try {
+        const res = await fetch(`http://localhost:5000/api/notifications?userId=${currentUser.id}&role=${currentUser.role}`);
+        const data = await res.json();
+        const unread = data.filter(n => n.is_read === 0).length;
+        document.getElementById('studentNotifCount').textContent = unread || '';
+    } catch (err) {
+        console.error('Notification fetch failed', err);
+    }
+}
+
+async function loadLoyaltyPoints() {
+    if (!currentUser?.id) return;
+
+    try {
+        const res = await fetch(`http://localhost:5000/api/users/${currentUser.id}/loyalty`);
+        const data = await res.json();
+        document.getElementById('loyaltyPoints').textContent = data.loyaltyPoints || 0;
+    } catch (err) {
+        console.error('Loyalty fetch failed', err);
+    }
+}
+
+function openNotifications(role) {
+    document.getElementById('notificationsModal').classList.add('show');
+    loadNotificationList(role);
+}
+
+function closeNotifications() {
+    document.getElementById('notificationsModal').classList.remove('show');
+}
+
+async function loadNotificationList(role) {
+    if (!currentUser?.id) return;
+
+    try {
+        const res = await fetch(`http://localhost:5000/api/notifications?userId=${currentUser.id}&role=${role}`);
+        const data = await res.json();
+
+        const list = document.getElementById('notificationsList');
+        list.innerHTML = '';
+
+        if (!Array.isArray(data) || data.length === 0) {
+            list.innerHTML = '<p>No notifications yet.</p>';
+            return;
+        }
+
+        data.forEach(item => {
+            const node = document.createElement('div');
+            node.style.padding = '10px';
+            node.style.borderBottom = '1px solid #eee';
+            node.innerHTML = `
+                <div style="font-weight: bold;">${item.title}</div>
+                <div style="font-size: 13px; color: #555;">${item.message}</div>
+                <div style="font-size: 11px; color: ${item.is_read ? '#999' : '#e74c3c'};">${item.created_at}</div>
+            `;
+            list.appendChild(node);
+
+            if (!item.is_read) {
+                markNotificationRead(item.id);
+            }
+        });
+
+    } catch (err) {
+        console.error('Could not load notifications', err);
+    }
+}
+
+async function markNotificationRead(id) {
+    try {
+        await fetch(`http://localhost:5000/api/notifications/${id}/read`, { method: 'PUT' });
+        fetchNotifications();
+    } catch (err) {
+        console.error('Unable to mark notification read', err);
+    }
+}
+
+async function markAllNotificationsRead(role) {
+    try {
+        const res = await fetch(`http://localhost:5000/api/notifications?userId=${currentUser.id}&role=${role}`);
+        const data = await res.json();
+
+        for (const n of data) {
+            if (!n.is_read) {
+                await fetch(`http://localhost:5000/api/notifications/${n.id}/read`, { method: 'PUT' });
+            }
+        }
+        fetchNotifications();
+        loadNotificationList(role);
+    } catch (err) {
+        console.error('Unable to mark all notifications read', err);
+    }
+}
+
+function loadMenu() {
+    const menuGrid = document.getElementById('menuGrid');
+    menuGrid.innerHTML = 'Loading menu...';
+
+    fetch('http://localhost:5000/api/menu')
+        .then(res => res.json())
+        .then(data => {
+            menuItems = data || [];
+            renderMenu();
+        })
+        .catch(err => {
+            console.error('Menu load failed', err);
+            menuGrid.innerHTML = '<p>Failed to load menu. Please try again.</p>';
+        });
+}
+
+function renderMenu() {
+    const menuGrid = document.getElementById('menuGrid');
+    menuGrid.innerHTML = '';
+
+    if (!menuItems.length) {
+        menuGrid.innerHTML = '<p>No menu items available right now.</p>';
+        return;
+    }
+
+    menuItems.forEach(item => {
+        const cartItem = cart.find(c => c.id === item.id);
+        const qty = cartItem ? cartItem.quantity : 0;
+
+        let controlsHtml = '';
+        if (!item.is_available || Number(item.stock) <= 0) {
+            controlsHtml = `<button class="add-btn" disabled>${item.is_available ? 'Out of Stock' : 'Disabled'}</button>`;
+        } else if (qty > 0) {
+            controlsHtml = `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <button class="add-btn" style="width:44px;padding:10px 0;" onclick="updateCartQty(${item.id}, -1)">-</button>
+                    <span style="font-weight:bold;font-size:16px;">${qty}</span>
+                    <button class="add-btn" style="width:44px;padding:10px 0;" onclick="updateCartQty(${item.id}, 1)">+</button>
+                </div>`;
+        } else {
+            controlsHtml = `<button class="add-btn" onclick="addToCart(${item.id})">Add</button>`;
+        }
+
+        menuGrid.innerHTML += `
+        <div class="menu-item">
+            <div class="menu-item-image">
+                <img src="${item.image_url || item.image || 'images/default-food.jpg'}" onerror="this.src='images/default-food.jpg'">
+            </div>
+            <div class="menu-item-content">
+                <div class="menu-item-name">${item.name}</div>
+                <div class="menu-item-category">${item.category || 'Uncategorized'}</div>
+                <div style="margin-bottom:8px; font-size:13px; color:#999;">Calories: ${item.calories || 0} kcal</div>
+                <div class="menu-item-footer">
+                    <span class="menu-item-price">₹${item.price}</span>
+                    <span style="font-size:12px; color:${item.is_available ? '#2ecc71' : '#e74c3c'}; margin-left:10px;">${item.is_available ? 'Available' : 'Disabled'}</span>
+                </div>
+                ${controlsHtml}
+            </div>
+        </div>`;
+    });
+}
+function loadPrediction() {
+    fetch("http://localhost:5000/api/prediction")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("crowdLevel").innerText = data.currentCrowd || data.crowd_level || "Low";
+            document.getElementById("waitTime").innerText = data.waitTime || data.estimated_wait || "2-4 mins";
+            document.getElementById("activeOrdersCount").innerText = data.active_orders ?? 0;
+            document.getElementById("predictedWorkload").innerText =
+                `${data.predicted_15m ?? 0} / ${data.predicted_30m ?? 0} / ${data.predicted_60m ?? 0} orders`;
+            document.getElementById("bestTime").innerText = data.nextRushHour || data.best_time || "--";
+            document.getElementById("predictionNote").innerText =
+                `${data.data_note || ""} (${data.workload_disclaimer || "Predicted order workload, not physical occupancy."})`;
+        })
+        .catch(err => console.log("Prediction fetch error:", err));
+}
+function addToCart(id) {
+    const item = menuItems.find(i => i.id === id);
+    if (!item) return;
+
+    if (item.stock <= 0) {
+        showNotification("Item Out of Stock");
+        return;
+    }
+
+    const existing = cart.find(i => i.id === id);
+    if (existing) {
+        if (existing.quantity + 1 > item.stock) {
+            showNotification(`Only ${item.stock} ${item.name} available in stock`);
+            return;
+        }
+        existing.quantity++;
+    } else {
+        cart.push({ ...item, quantity: 1 });
+    }
+
+    renderMenu();
+    renderCart();
+    showNotification(item.name + " added to cart");
+}
+
+function updateCartQty(id, delta) {
+    const item = menuItems.find(i => i.id === id);
+    const idx = cart.findIndex(i => i.id === id);
+    if (idx === -1) return;
+
+    const newQty = cart[idx].quantity + delta;
+    if (newQty <= 0) {
+        cart.splice(idx, 1);
+    } else if (item && newQty > item.stock) {
+        showNotification(`Only ${item.stock} ${item.name} available in stock`);
+        return;
+    } else {
+        cart[idx].quantity = newQty;
+    }
+
+    renderMenu();
+    renderCart();
+}
+
+function applyRedeemPoints() {
+    const requested = parseInt(document.getElementById('redeemPointsInput').value || 0, 10);
+
+    if (!currentUser?.id) {
+        showNotification('Login required');
+        return;
+    }
+
+    if (isNaN(requested) || requested <= 0) {
+        showNotification('Enter valid points to redeem');
+        return;
+    }
+
+    fetch(`http://localhost:5000/api/users/${currentUser.id}/loyalty`)
+        .then(res => res.json())
+        .then(data => {
+            const available = data.loyaltyPoints || 0;
+
+            if (requested > available) {
+                showNotification(`Only ${available} points available`);
+                return;
+            }
+
+            redeemPoints = requested;
+            document.getElementById('loyaltyAppliedMsg').textContent = `Redeem ${redeemPoints} points for ₹${redeemPoints} discount`;
+        })
+        .catch(err => {
+            console.error(err);
+            showNotification('Could not load loyalty points');
+        });
+}
+
+function renderCart() {
+
+    const cartDiv = document.getElementById('cartItems');
+
+    if (cart.length === 0) {
+        cartDiv.innerHTML = "Cart Empty";
+        return;
+    }
+
+    let html = "";
+
+    let total = 0;
+    let totalCalories = 0;
+
+    cart.forEach(i => {
+
+        total += i.price * i.quantity;
+
+        totalCalories += 
+            (Number(i.calories) || 0) * i.quantity;
+
+        html += `
+        <div>
+            ${i.name} x${i.quantity} 
+            - ₹${i.price * i.quantity}
+            <br>
+            <span style="font-size:12px;color:#ff5722;">
+                🔥 ${i.calories || 0} kcal each
+            </span>
+        </div>
+        `;
+    });
+
+    html += `
+        <hr>
+        <b>Total ₹${total}</b>
+        <br>
+        <b style="color:#ff5722;">
+            🔥 Total Calories: ${totalCalories} kcal
+        </b>
+    `;
+
+    cartDiv.innerHTML = html;
+}
+
+function showView(view) {
+    document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+    document.getElementById(view + "View").classList.add('active');
+
+    if (view === "checkout") renderCart();
+    if (view === "orders") loadMyOrders();
+    if (view === "wallet") loadWallet();
+}
+
+function placeOrder() {
+
+    if (cart.length === 0) {
+        showNotification("Cart empty");
+        return;
+    }
+
+    document.getElementById("paymentModal").classList.add("show");
+
+}
+function displayOrders(orders) {
+    const container = document.getElementById("ordersList");
+    container.innerHTML = "";
+
+    orders.forEach(order => {
+
+        container.innerHTML += `
+        <div class="order-card">
+
+            <h3>Order #${order.id}</h3>
+
+            <p><b>Items:</b> ${order.items_list}</p>
+
+            <p><b>Total:</b> ₹${order.total_amount}</p>
+
+            <p><b>Status:</b> 
+                <span class="status ${order.status}">
+                    ${order.status.toUpperCase()}
+                </span>
+            </p>
+
+        </div>
+        `;
+    });
+}
+
+function renderLatestOrderQR(order) {
+    const orderIdText = document.getElementById("orderIdText");
+    const qrTokenText = document.getElementById("qrTokenText");
+    const qrDiv = document.getElementById("qrCode");
+    const downloadBtn = document.getElementById("downloadQRBtn");
+
+    if (!order) {
+        currentOrderId = null;
+        currentQrToken = null;
+        currentQrImageUrl = null;
+        orderIdText.innerText = "";
+        qrTokenText.innerText = "";
+        qrDiv.innerHTML = "";
+        downloadBtn.disabled = true;
+        downloadBtn.style.opacity = 0.5;
+        return;
+    }
+
+    currentOrderId = order.id;
+    currentQrToken = order.qr_code || order.qrCode || "";
+    orderIdText.innerText = "Order #" + order.id;
+    qrTokenText.innerText = currentQrToken ? "Token: " + currentQrToken : "";
+
+    if (currentQrToken) {
+        generateQR(currentQrToken);
+    } else {
+        currentQrImageUrl = null;
+        qrDiv.innerHTML = "<p style='color:#999;'>QR not available for this order.</p>";
+        downloadBtn.disabled = true;
+        downloadBtn.style.opacity = 0.5;
+    }
+}
+
+function loadMyOrders() {
+    if (!currentUser || !currentUser.id) {
+        console.warn("User not logged in");
+        return;
+    }
+
+    fetch(`http://localhost:5000/api/orders/my-orders?userId=${currentUser.id}`)
+    .then(res => res.json())
+    .then(data => {
+        console.log("Orders:", data);
+        displayOrders(data);
+        if (!Array.isArray(data) || data.length === 0) {
+            renderLatestOrderQR(null);
+            return;
+        }
+
+        const preferredOrder = currentOrderId
+            ? data.find(order => String(order.id) === String(currentOrderId))
+            : null;
+
+        renderLatestOrderQR(preferredOrder || data[0]);
+    })
+    .catch(err => console.error("Failed to load orders:", err));
+}
+
+loadMyOrders();
+setInterval(loadMyOrders, 5000);
+function selectPayment(method, element) {
+    selectedPaymentMethod = method;
+
+    document.querySelectorAll(".payment-option").forEach(o => o.classList.remove("selected"));
+
+    if (element && element.classList) {
+        element.classList.add("selected");
+    }
+
+    showNotification(`Payment method selected: ${method.toUpperCase()}`);
+}
+
+function generateToken() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let token = "";
+
+    for (let i = 0; i < 8; i++) {
+        token += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    return token;
+}
+
+async function confirmPaymentNow() {
+    console.log("CONFIRM CLICKED");
+    if (isPlacingOrder) {
+        return;
+    }
+
+    if (!selectedPaymentMethod) {
+        selectedPaymentMethod = 'cash';
+        showNotification('No payment selected, defaulting to CASH');
+    }
+
+    if (!currentUser || !currentUser.id) {
+        showNotification("User not logged in");
+        return;
+    }
+
+    if (!Array.isArray(cart) || cart.length === 0) {
+        showNotification("Cart is empty");
+        return;
+    }
+
+    const total = cart.reduce((sum, item) => sum + ((Number(item.price) || 0) * (Number(item.quantity) || 0)), 0);
+
+    if (selectedPaymentMethod === 'demo_online' && !window._demoOutcome) {
+        document.getElementById('paymentModal').classList.remove('show');
+        document.getElementById('demoPaymentAmount').textContent = `₹${total.toFixed(2)}`;
+        document.getElementById('demoPaymentModal').classList.add('show');
+        return;
+    }
+
+    const demoOutcome = window._demoOutcome || 'success';
+    window._demoOutcome = null;
+
+    const payload = {
+        userId: currentUser.id,
+        items: cart,
+        totalAmount: total,
+        paymentMethod: selectedPaymentMethod,
+        demoOutcome: demoOutcome,
+        redeemPoints: redeemPoints
+    };
+
+    isPlacingOrder = true;
+
+    try {
+        const response = await fetch('http://localhost:5000/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Order failed');
+        }
+
+        currentOrderId = data.orderId;
+        currentQrToken = data.qrCode;
+        currentQrImageUrl = null;
+
+        document.getElementById("orderIdText").innerText = "Order #" + data.orderId;
+        document.getElementById("qrTokenText").innerText = "Token: " + data.qrCode;
+
+        showView('orders');
+        generateQR(data.qrCode);
+        showNotification("Order placed successfully!");
+        if (selectedPaymentMethod === 'wallet') {
+            loadWallet();
+        } else if (selectedPaymentMethod === 'razorpay') {
+            payWithRazorpay(data.orderId, data.totalAmount);
+        }
+
+        cart = [];
+        redeemPoints = 0;
+        selectedPaymentMethod = null;
+        document.querySelectorAll(".payment-option").forEach(option => option.classList.remove("selected"));
+        document.getElementById('loyaltyAppliedMsg').textContent = '';
+        document.getElementById('redeemPointsInput').value = 0;
+
+        closePaymentModal();
+        setTimeout(loadMenu, 100);
+        setTimeout(loadLoyaltyPoints, 100);
+        setTimeout(loadMyOrders, 300);
+    } catch (err) {
+        console.error('Order placement failed:', err);
+        showNotification('Order failed: ' + err.message);
+    } finally {
+        isPlacingOrder = false;
+    }
+}
+
+window.confirmPayment = confirmPaymentNow;
+window.confirmPaymentNow = confirmPaymentNow;
+
+function closePaymentModal() {
+    document.getElementById("paymentModal").classList.remove("show");
+}
+
+function generateQR(token) {
+
+    const qrDiv = document.getElementById("qrCode");
+    const downloadBtn = document.getElementById("downloadQRBtn");
+
+    qrDiv.innerHTML = "";
+    currentQrImageUrl = null;
+    downloadBtn.disabled = true;
+    downloadBtn.style.opacity = 0.5;
+
+    if (!token) {
+        showNotification("QR token missing");
+        return;
+    }
+
+    if (typeof QRCode === "undefined") {
+        qrDiv.innerHTML = "<p style='color:#e74c3c;'>QR library failed to load.</p>";
+        showNotification("QR library not loaded");
+        return;
+    }
+
+    QRCode.toDataURL(token, { width: 200, margin: 2 }, function (err, url) {
+        if (err || !url) {
+            console.error("QR generation failed:", err);
+            qrDiv.innerHTML = "<p style='color:#e74c3c;'>Could not generate QR code.</p>";
+            showNotification("QR generation failed");
+            return;
+        }
+
+        currentQrImageUrl = url;
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Order QR Code";
+        img.width = 200;
+        img.height = 200;
+        img.style.display = "block";
+        img.style.margin = "0 auto";
+        img.style.borderRadius = "12px";
+        img.style.background = "#fff";
+        img.style.padding = "10px";
+        qrDiv.appendChild(img);
+
+        downloadBtn.disabled = false;
+        downloadBtn.style.opacity = 1;
+    });
+}
+function downloadQR(){
+    if (!currentQrImageUrl || !currentQrToken || !currentOrderId) {
+        showNotification('QR not generated yet; complete order first');
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.download = "order_" + currentOrderId + "_qr.png";
+    link.href = currentQrImageUrl;
+
+    link.click();
+}
+
+function showNotification(msg) {
+
+    const n = document.getElementById("notification");
+
+    n.innerText = msg;
+
+    n.classList.add("show");
+
+    setTimeout(() => n.classList.remove("show"), 3000);
+}
+
+function loadWallet() {
+    if (!currentUser?.id) return;
+    fetch(`http://localhost:5000/api/wallet/${currentUser.id}`)
+        .then(r => r.json())
+        .then(data => {
+            const balEl = document.getElementById('walletBalanceDisplay');
+            const listEl = document.getElementById('walletTransactionsList');
+            if (balEl) balEl.textContent = `₹${Number(data.balance || 0).toFixed(2)}`;
+            if (!listEl) return;
+            const txs = data.transactions || [];
+            if (txs.length === 0) {
+                listEl.innerHTML = '<p style="color:#777;">No wallet transactions yet.</p>';
+                return;
+            }
+            listEl.innerHTML = txs.map(tx => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;">
+                    <div>
+                        <div style="font-weight:600;">${tx.description || tx.tx_type}</div>
+                        <div style="font-size:12px;color:#888;">${tx.created_at || ''} • Status: ${tx.status}</div>
+                    </div>
+                    <div style="font-weight:700;color:${tx.tx_type === 'debit' ? '#e74c3c' : '#2ecc71'};">
+                        ${tx.tx_type === 'debit' ? '-' : '+'}₹${Number(tx.amount).toFixed(2)}
+                    </div>
+                </div>
+            `).join('');
+        })
+        .catch(err => console.log('Wallet load error:', err));
+}
+
+let isToppingUp = false;
+function topupWallet() {
+    if (!currentUser?.id || isToppingUp) return;
+    const amount = parseFloat(document.getElementById('walletTopupAmount').value || '0');
+    if (amount <= 0) {
+        showNotification('Enter a valid amount');
+        return;
+    }
+    isToppingUp = true;
+    const refId = `topup_${currentUser.id}_${Date.now()}`;
+    fetch('http://localhost:5000/api/wallet/topup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId: currentUser.id, amount, referenceId: refId })
+    })
+    .then(r => r.json())
+    .then(res => {
+        showNotification(res.message || 'Demo credits added');
+        loadWallet();
+    })
+    .catch(() => showNotification('Failed to add demo credits'))
+    .finally(() => { isToppingUp = false; });
+}
+
+function closeDemoPaymentModal() {
+    window._demoOutcome = null;
+    document.getElementById('demoPaymentModal').classList.remove('show');
+}
+
+function submitDemoPayment(outcome) {
+    document.getElementById('demoPaymentModal').classList.remove('show');
+    window._demoOutcome = outcome;
+    confirmPaymentNow();
+}
+
+function payWithRazorpay(orderId, amount) {
+    fetch('http://localhost:5000/api/razorpay/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount, orderId, userId: currentUser?.id })
+    })
+    .then(r => r.json().then(data => ({ ok: r.ok, data })))
+    .then(({ ok, data }) => {
+        if (!ok || !data.id || !data.key_id) {
+            showNotification(data.message || 'Razorpay not configured');
+            return;
+        }
+        const options = {
+            key: data.key_id,
+            amount: data.amount,
+            currency: data.currency || 'INR',
+            name: 'Smart Canteen',
+            description: `Order #${orderId}`,
+            order_id: data.id,
+            handler: function (response) {
+                fetch('http://localhost:5000/api/razorpay/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        razorpay_order_id: response.razorpay_order_id,
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_signature: response.razorpay_signature,
+                        orderId
+                    })
+                })
+                .then(r => r.json())
+                .then(v => {
+                    showNotification(v.message || 'Payment verified!');
+                    loadOrders();
+                });
+            },
+            prefill: {
+                name: currentUser?.name || '',
+                email: currentUser?.email || ''
+            },
+            theme: { color: '#667eea' }
+        };
+        const rzp = new Razorpay(options);
+        rzp.on('payment.failed', function (resp) {
+            showNotification('Payment failed: ' + (resp.error?.description || 'Try again'));
+        });
+        rzp.open();
+    })
+    .catch(() => showNotification('Failed to initialize Razorpay'));
+}
+
+function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("rememberMe");
+    sessionStorage.clear();
+    window.location.replace('login.html');
+}
+</script>
+</body>
+</html>

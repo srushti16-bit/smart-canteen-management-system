@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Staff Feedback | Smart Canteen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+}
+header {
+    background: #2c7be5;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+.feedback-card {
+    border-left: 6px solid #2c7be5;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #fafafa;
+}
+.low-rating {
+    border-left-color: #e74c3c;
+    background: #fff0f0;
+}
+.rating {
+    font-weight: bold;
+}
+.time {
+    font-size: 12px;
+    color: #777;
+}
+.alert {
+    color: #e74c3c;
+    font-weight: bold;
+}
+.back {
+    text-align: center;
+    margin-top: 20px;
+}
+.back a {
+    text-decoration: none;
+    color: #2c7be5;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📊 Student Feedback (Staff View)</h1>
+</header>
+
+<div class="container" id="feedbackContainer">
+    <!-- Feedback loads here -->
+</div>
+
+<div class="back">
+    <a href="staff-dashboard.html">⬅ Back to Staff Dashboard</a>
+</div>
+
+<script>
+const feedbackContainer = document.getElementById("feedbackContainer");
+const feedbackList = JSON.parse(localStorage.getItem("canteenFeedback")) || [];
+
+if (feedbackList.length === 0) {
+    feedbackContainer.innerHTML = "<p>No feedback received yet.</p>";
+} else {
+    feedbackList.reverse().forEach(f => {
+        const isLow = f.rating <= 2;
+
+        feedbackContainer.innerHTML += `
+        <div class="feedback-card ${isLow ? 'low-rating' : ''}">
+            <p><strong>Food:</strong> ${f.item}</p>
+            <p class="rating">Rating: ${"⭐".repeat(f.rating)}</p>
+            <p><strong>Comment:</strong> ${f.comment}</p>
+            <p class="time">${f.time}</p>
+            ${isLow ? '<p class="alert">⚠ Low rating – Staff attention needed</p>' : ''}
+        </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>

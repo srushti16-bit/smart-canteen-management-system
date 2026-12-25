@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Canteen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top, #1f2937, #020617);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #e5e7eb;
+}
+
+        .container {
+    background: rgba(2, 6, 23, 0.95);
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    width: 100%;
+    max-width: 450px;
+    animation: slideUp 0.5s ease;
+    backdrop-filter: blur(12px);
+}
+
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header .icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+    color: #f9fafb;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+         color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .alert {
+            background: #fee;
+            color: #c33;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c33;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert.success {
+            background: #efe;
+            color: #3c3;
+            border-left-color: #3c3;
+        }
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #cbd5f5;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+
+
+
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+	    color: #94a3b8;
+        }
+
+       
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px 14px 14px 45px;
+    border: 1.5px solid #334155;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s;
+    background: #020617;
+    color: #e5e7eb;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #22d3ee;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+}
+
+
+
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 20px;
+            color: #999;
+            user-select: none;
+        }
+
+        .password-toggle:hover {
+            color: #667eea;
+        }
+
+
+.btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(90deg, #22d3ee, #a78bfa);
+    color: #020617;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+    box-shadow: 0 0 25px rgba(34, 211, 238, 0.5);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(167, 139, 250, 0.6);
+}
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+
+.footer-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.footer-text a {
+    color: #22d3ee;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+   
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        .role-select {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+       
+
+.role-option {
+    padding: 15px;
+    border: 1.5px solid #334155;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #020617;
+    color: #cbd5f5;
+}
+
+.role-option:hover {
+    border-color: #22d3ee;
+    background: rgba(34, 211, 238, 0.08);
+}
+
+.role-option.selected {
+    border-color: #22d3ee;
+    background: linear-gradient(135deg, #22d3ee, #a78bfa);
+    color: #020617;
+    font-weight: 600;
+}
+
+
+      
+
+     
+
+        .role-option input {
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">📝</div>
+            <h1>Register</h1>
+            <p>Create your Smart Canteen account</p>
+        </div>
+
+        <div class="alert" id="alert"></div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">📧</span>
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="password" name="password" placeholder="Create a strong password" required minlength="6">
+                    <span class="password-toggle" id="togglePassword">👁️</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">📱</span>
+                    <input type="tel" id="phone" name="phone" placeholder="9876543210" required pattern="[0-9]{10}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Role</label>
+                <div class="role-select">
+                    <label class="role-option selected">
+                        <input type="radio" name="role" value="student" checked>
+                        <div>🎓 Student</div>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="staff">
+                        <div>👨‍🍳 Staff</div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group" id="studentIdGroup">
+                <label>Student ID</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🆔</span>
+                    <input type="text" id="studentId" name="studentId" placeholder="STU002" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="registerBtn">Register</button>
+            <div class="loading" id="loading"></div>
+        </form>
+
+        <div class="footer-text">
+            Already have an account? <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <script>
+        // Password toggle
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            this.textContent = type === 'password' ? '👁️' : '👁️‍🗨️';
+        });
+
+        // Role selection handling
+        const roleOptions = document.querySelectorAll('.role-option');
+        const studentIdGroup = document.getElementById('studentIdGroup');
+        const studentIdInput = document.getElementById('studentId');
+
+        roleOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                roleOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                
+                // Show/hide student ID field
+                if (radio.value === 'student') {
+                    studentIdGroup.style.display = 'block';
+                    studentIdInput.required = true;
+                } else {
+                    studentIdGroup.style.display = 'none';
+                    studentIdInput.required = false;
+                }
+            });
+        });
+
+        // Form submission
+        const registerForm = document.getElementById('registerForm');
+        const alertBox = document.getElementById('alert');
+        const registerBtn = document.getElementById('registerBtn');
+        const loading = document.getElementById('loading');
+
+        function showAlert(message, isSuccess = false) {
+            alertBox.textContent = message;
+            alertBox.className = 'alert show';
+            if (isSuccess) {
+                alertBox.classList.add('success');
+            }
+            
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+            }, 5000);
+        }
+
+        registerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                phone: document.getElementById('phone').value,
+                role: document.querySelector('input[name="role"]:checked').value,
+                studentId: document.getElementById('studentId').value
+            };
+
+            // Validate phone number
+            if (!/^[0-9]{10}$/.test(formData.phone)) {
+                showAlert('Please enter a valid 10-digit phone number');
+                return;
+            }
+
+            // Validate password
+            if (formData.password.length < 6) {
+                showAlert('Password must be at least 6 characters long');
+                return;
+            }
+
+            // Show loading
+            registerBtn.style.display = 'none';
+            loading.style.display = 'block';
+
+            try {
+                // Send data to backend
+                const response = await fetch('http://localhost:5000/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('Registration successful! Redirecting to login...', true);
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                } else {
+                    showAlert(data.message || 'Registration failed. Please try again.');
+                    registerBtn.style.display = 'block';
+                    loading.style.display = 'none';
+                }
+            } catch (error) {
+                // For testing without backend - Demo mode
+                console.log('Registration data:', formData);
+                showAlert('Registration successful! (Demo mode)', true);
+                
+                // Store in localStorage for demo
+                localStorage.setItem('registeredUser', JSON.stringify(formData));
+                
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tokenless Smart Canteen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#0b0f1a;
+    color:#e5e7eb;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:999;
+    background:rgba(2,6,23,0.9);
+    backdrop-filter:blur(12px);
+    padding:14px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav h2{
+    font-family:'Orbitron',sans-serif;
+    color:#22d3ee;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#e5e7eb;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:#22d3ee;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    background:radial-gradient(circle at top,#1f2937,#020617);
+    display:flex;
+    align-items:center;
+    padding:120px 20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.orb{
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:0.6;
+}
+.orb.purple{background:#7c3aed;top:-100px;left:-100px}
+.orb.cyan{background:#22d3ee;bottom:-120px;right:-100px}
+
+.hero-content{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.hero h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:56px;
+}
+
+.hero h1 span{
+    background:linear-gradient(90deg,#22d3ee,#a78bfa);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.btn-glow{
+    padding:14px 36px;
+    border-radius:40px;
+    background:linear-gradient(90deg,#22d3ee,#a78bfa);
+    color:#020617;
+    font-weight:600;
+    text-decoration:none;
+    box-shadow:0 0 30px rgba(34,211,238,0.6);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+
+}
+.btn-glow:hover{
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 0 45px rgba(167,139,250,0.9);
+}
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-20px)}
+}
+
+/* SECTIONS */
+section{
+    padding:100px 20px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    font-family:'Orbitron',sans-serif;
+    text-align:center;
+    font-size:36px;
+    margin-bottom:50px;
+}
+
+/* USP */
+.usp-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.usp-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    transition:0.4s;
+}
+.usp-card:hover{
+    transform:translateY(-15px);
+    box-shadow:0 0 40px rgba(34,211,238,0.25);
+}
+
+/* FEATURES */
+.features{
+    background:linear-gradient(180deg,#020617,#0b0f1a);
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:30px;
+}
+
+.feature-card{
+    background:#020617;
+    border-radius:22px;
+    padding:30px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+.feature-card:hover{
+    transform: translateY(-12px);
+}
+
+.feature-card h3{
+    color:#22d3ee;
+}
+
+/* GRAPH */
+.graph-box{
+    background:#020617;
+    padding:40px;
+    border-radius:30px;
+}
+.graph-box{
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.graph-box:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 0 40px rgba(34,211,238,0.3);
+}
+
+/* CROWD */
+.crowd-section{
+    padding:80px 20px;
+}
+
+.crowd-section p{
+    max-width:800px;
+    margin:0 auto 30px;
+    text-align:center;
+    opacity:0.85;
+}
+
+/* CONTACT */
+.contact{
+    background:#020617;
+    border-radius:30px;
+    text-align:center;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    opacity:0.6;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Smart Canteen</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#usp">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#growth">Growth</a></li>
+        <li><a href="#crowd">Crowd</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <div class="orb purple"></div>
+    <div class="orb cyan"></div>
+
+    <div class="hero-content">
+        <div data-aos="fade-right">
+            <h1>Tokenless<br><span>Smart Canteen</span></h1>
+            <p>
+                AI-powered canteen system with crowd prediction,
+                faster service, and zero token usage.
+            </p>
+            <a href="login.html" class="btn-glow">Login</a>
+            <a href="register.html" class="btn-glow">Register</a>
+        </div>
+    </div>
+</div>
+
+<!-- USP -->
+<section id="usp">
+    <h2 class="section-title">Why This System?</h2>
+    <div class="usp-grid">
+        <div class="usp-card" data-aos="fade-up">🚀 Tokenless Queue-Free Ordering</div>
+        <div class="usp-card" data-aos="fade-up" data-aos-delay="150">📊 AI Crowd Prediction</div>
+        <div class="usp-card" data-aos="fade-up" data-aos-delay="300">🔐 Secure Digital Payments</div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+    <h2 class="section-title">Power Features</h2>
+    <div class="feature-grid">
+        <div class="feature-card" data-aos="flip-left">
+            <h3>Online Ordering</h3>
+            <p>Order food anytime, anywhere without standing in long queues.</p>
+        </div>
+        <div class="feature-card" data-aos="flip-left">
+            <h3>Flexible Payments</h3>
+            <p>Supports UPI, cash and card for hassle-free transactions.</p>
+        </div>
+        <div class="feature-card" data-aos="flip-left">
+            <h3>Feedback System</h3>
+            <p>Collects structured feedback to improve food quality.</p>
+        </div>
+        <div class="feature-card" data-aos="flip-left">
+            <h3>No Long Queues</h3>
+            <p>Smart predictions reduce congestion and waiting time.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GROWTH -->
+<section id="growth">
+    <h2 class="section-title">Project Reach & Growth</h2>
+    <div class="graph-box">
+        <canvas id="growthChart"></canvas>
+    </div>
+</section>
+
+<!-- CROWD -->
+<section id="crowd" class="crowd-section">
+    <h2 class="section-title">Crowd Prediction Per Hour</h2>
+    <p>
+        Predicts student footfall to reduce overcrowding
+        and improve food preparation efficiency.
+    </p>
+    <canvas id="crowdChart"></canvas>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="section-title">Contact</h2>
+    <p>📧 tokenlesscanteen@gmail.com</p>
+    <p>📞 +91 9876543211</p>
+</section>
+
+<footer>
+    © 2026 Tokenless Smart Canteen 
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({duration:1200, once:true});
+
+new Chart(document.getElementById('growthChart'), {
+    type:'line',
+    data:{
+        labels:['Jan','Feb','Mar','Apr','May','Jun'],
+        datasets:[{
+            label:'Users',
+            data:[50,120,220,350,520,700],
+            borderColor:'#22d3ee',
+            backgroundColor:'rgba(34,211,238,0.2)',
+            fill:true
+        }]
+    }
+});
+
+new Chart(document.getElementById('crowdChart'), {
+    type:'line',
+    data:{
+        labels:['9 AM','10 AM','11 AM','12 PM','1 PM','2 PM','3 PM','4 PM','5 PM'],
+        datasets:[{
+            label:'Predicted Crowd',
+            data:[20,45,80,120,150,110,70,40,25],
+            borderColor:'#16a34a',
+            backgroundColor:'rgba(22,163,74,0.15)',
+            fill:true
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

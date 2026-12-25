@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Feedback | Smart Canteen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #2c7be5;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+            height: 90px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .stars input {
+            display: none;
+        }
+
+        .stars label {
+            font-size: 24px;
+            cursor: pointer;
+            color: #ccc;
+        }
+
+        .stars input:checked ~ label,
+        .stars label:hover,
+        .stars label:hover ~ label {
+            color: gold;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #2c7be5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1a5dcc;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #2c7be5;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🍽 Smart Canteen Feedback</h1>
+</header>
+
+<div class="container">
+    <h2>Give Your Feedback</h2>
+
+    <form id="feedbackForm">
+
+        <label for="item">Food Item</label>
+        <select id="item" required>
+            <option value="">-- Select Item --</option>
+            <option>Veg Thali</option>
+            <option>Paneer Sandwich</option>
+            <option>Masala Dosa</option>
+            <option>Samosa</option>
+            <option>Chicken Biryani</option>
+            <option>Tea</option>
+            <option>Coffee</option>
+        </select>
+
+        <label>Rating</label>
+        <select id="rating" required>
+            <option value="">-- Select Rating --</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Good</option>
+            <option value="3">⭐⭐⭐ Average</option>
+            <option value="2">⭐⭐ Poor</option>
+            <option value="1">⭐ Very Bad</option>
+        </select>
+
+        <label for="comment">Comment</label>
+        <textarea id="comment" placeholder="Write your feedback..." required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+
+    <div class="back">
+        <a href="student-dashboard.html">⬅ Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const item = document.getElementById("item").value;
+        const rating = document.getElementById("rating").value;
+        const comment = document.getElementById("comment").value;
+
+        if (!item || !rating || !comment) {
+            alert("Please fill all fields");
+            return;
+        }
+
+        // Example API call (backend)
+        // Save feedback locally (exam-safe)
+const feedback = {
+    item: item,
+    rating: rating,
+    comment: comment,
+    time: new Date().toLocaleString()
+};
+
+let feedbackList = JSON.parse(localStorage.getItem("canteenFeedback")) || [];
+feedbackList.push(feedback);
+localStorage.setItem("canteenFeedback", JSON.stringify(feedbackList));
+
+// Optional backend call (won't break if backend missing)
+fetch("/submit-feedback", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(feedback)
+}).catch(() => {
+    console.log("Backend not connected – saved locally");
+});
+
+alert("✅ Thank you for your feedback!");
+document.getElementById("feedbackForm").reset();
+    });
+</script>
+
+</body>
+</html>

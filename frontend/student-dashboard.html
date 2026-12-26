@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -95,10 +95,10 @@
 </head>
 <body>
     <div class="navbar">
-        <div class="navbar-title">🍽️ Smart Canteen</div>
+        <div class="navbar-title">ðŸ½ï¸ Smart Canteen</div>
         <div class="navbar-right">
             <div class="notification-bell" onclick="openNotifications('student')">
-                🔔 <span id="studentNotifCount" class="badge">0</span>
+                ðŸ”” <span id="studentNotifCount" class="badge">0</span>
             </div>
             <div class="user-info">Welcome, <span id="userName">Guest</span>! Points: <span id="loyaltyPoints">0</span></div>
             <button class="logout-btn" onclick="logout()">Logout</button>
@@ -107,16 +107,16 @@
 
     <div class="container">
         <div class="controls">
-            <button class="active" onclick="showView('menu')">📋 Menu</button>
-            <button onclick="showView('checkout')">🛒 Checkout</button>
-            <button onclick="showView('orders')">📦 Orders</button>
-            <button onclick="showView('wallet')">👛 Wallet</button>
-            <button onclick="window.location.href='feedback.html'">📝 Feedback</button>
+            <button class="active" onclick="showView('menu')">ðŸ“‹ Menu</button>
+            <button onclick="showView('checkout')">ðŸ›’ Checkout</button>
+            <button onclick="showView('orders')">ðŸ“¦ Orders</button>
+            <button onclick="showView('wallet')">ðŸ‘› Wallet</button>
+            <button onclick="window.location.href='feedback.html'">ðŸ“ Feedback</button>
 
         </div>
 
         <div class="prediction-card">
-            <div class="prediction-header">🚀 Live Order Workload & ML Prediction</div>
+            <div class="prediction-header">ðŸš€ Live Order Workload & ML Prediction</div>
             <div class="prediction-grid">
                 <div class="prediction-item">
                     <div class="prediction-label">Crowd Level</div>
@@ -180,12 +180,12 @@
 </div>
 
         <div id="walletView" class="view-section">
-            <h2 style="margin-bottom: 10px;">👛 Student Digital Wallet <span style="font-size:13px;background:#f39c12;color:#fff;padding:3px 8px;border-radius:12px;vertical-align:middle;">DEMO WALLET</span></h2>
+            <h2 style="margin-bottom: 10px;">ðŸ‘› Student Digital Wallet <span style="font-size:13px;background:#f39c12;color:#fff;padding:3px 8px;border-radius:12px;vertical-align:middle;">DEMO WALLET</span></h2>
             <p style="font-size:13px;color:#666;margin-bottom:18px;">College demonstration wallet using simulated demo credits (not real currency).</p>
             <div style="background:white;padding:20px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,0.08);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
                 <div>
                     <div style="font-size:13px;color:#777;">Available Demo-Credit Balance</div>
-                    <div id="walletBalanceDisplay" style="font-size:30px;font-weight:bold;color:#2ecc71;">₹0.00</div>
+                    <div id="walletBalanceDisplay" style="font-size:30px;font-weight:bold;color:#2ecc71;">â‚¹0.00</div>
                 </div>
                 <div style="display:flex;gap:10px;align-items:center;">
                     <input id="walletTopupAmount" type="number" min="10" step="10" value="100" style="width:110px;padding:10px;border:1px solid #ddd;border-radius:8px;" />
@@ -200,12 +200,12 @@
         <div class="modal-content">
             <div class="modal-header">Choose Payment Method</div>
             <div class="payment-methods" style="grid-template-columns: repeat(3, 1fr);">
-                <div class="payment-option" onclick="selectPayment('cash', this)">💰<br>Cash</div>
-                <div class="payment-option" onclick="selectPayment('upi', this)">📱<br>UPI</div>
-                <div class="payment-option" onclick="selectPayment('card', this)">💳<br>Card</div>
-                <div class="payment-option" onclick="selectPayment('wallet', this)">👛<br>Wallet</div>
-                <div class="payment-option" onclick="selectPayment('razorpay', this)">💠<br>Razorpay</div>
-                <div class="payment-option" onclick="selectPayment('demo_online', this)">🧪<br>Demo Online</div>
+                <div class="payment-option" onclick="selectPayment('cash', this)">ðŸ’°<br>Cash</div>
+                <div class="payment-option" onclick="selectPayment('upi', this)">ðŸ“±<br>UPI</div>
+                <div class="payment-option" onclick="selectPayment('card', this)">ðŸ’³<br>Card</div>
+                <div class="payment-option" onclick="selectPayment('wallet', this)">ðŸ‘›<br>Wallet</div>
+                <div class="payment-option" onclick="selectPayment('razorpay', this)">ðŸ’ <br>Razorpay</div>
+                <div class="payment-option" onclick="selectPayment('demo_online', this)">ðŸ§ª<br>Demo Online</div>
             </div>
             <div style="display: flex; gap: 10px; justify-content: flex-end;">
                 <button onclick="closePaymentModal()" style="background: #e0e0e0; color: #333; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;">Cancel</button>
@@ -216,11 +216,11 @@
 
     <div id="demoPaymentModal" class="modal">
         <div class="modal-content">
-            <div class="modal-header">🧪 Demo Online Payment (Simulation)</div>
+            <div class="modal-header">ðŸ§ª Demo Online Payment (Simulation)</div>
             <p style="font-size:13px;color:#666;margin-bottom:15px;">Simulated payment screen for demonstration only. No real card details, UPI PINs, or OTPs are collected.</p>
             <div style="background:#f8f9fa;padding:15px;border-radius:8px;margin-bottom:20px;text-align:center;">
                 <div style="font-size:13px;color:#777;">Order Amount</div>
-                <div id="demoPaymentAmount" style="font-size:26px;font-weight:bold;color:#667eea;">₹0.00</div>
+                <div id="demoPaymentAmount" style="font-size:26px;font-weight:bold;color:#667eea;">â‚¹0.00</div>
             </div>
             <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
                 <button onclick="closeDemoPaymentModal()" style="background:#e0e0e0;color:#333;padding:10px 16px;border:none;border-radius:8px;cursor:pointer;">Cancel</button>
@@ -294,7 +294,7 @@ async function fetchNotifications() {
     if (!currentUser?.id) return;
 
     try {
-        const res = await fetch(`http://localhost:5000/api/notifications?userId=${currentUser.id}&role=${currentUser.role}`);
+        const res = await fetch(`/api/notifications?userId=${currentUser.id}&role=${currentUser.role}`);
         const data = await res.json();
         const unread = data.filter(n => n.is_read === 0).length;
         document.getElementById('studentNotifCount').textContent = unread || '';
@@ -307,7 +307,7 @@ async function loadLoyaltyPoints() {
     if (!currentUser?.id) return;
 
     try {
-        const res = await fetch(`http://localhost:5000/api/users/${currentUser.id}/loyalty`);
+        const res = await fetch(`/api/users/${currentUser.id}/loyalty`);
         const data = await res.json();
         document.getElementById('loyaltyPoints').textContent = data.loyaltyPoints || 0;
     } catch (err) {
@@ -328,7 +328,7 @@ async function loadNotificationList(role) {
     if (!currentUser?.id) return;
 
     try {
-        const res = await fetch(`http://localhost:5000/api/notifications?userId=${currentUser.id}&role=${role}`);
+        const res = await fetch(`/api/notifications?userId=${currentUser.id}&role=${role}`);
         const data = await res.json();
 
         const list = document.getElementById('notificationsList');
@@ -362,7 +362,7 @@ async function loadNotificationList(role) {
 
 async function markNotificationRead(id) {
     try {
-        await fetch(`http://localhost:5000/api/notifications/${id}/read`, { method: 'PUT' });
+        await fetch(`/api/notifications/${id}/read`, { method: 'PUT' });
         fetchNotifications();
     } catch (err) {
         console.error('Unable to mark notification read', err);
@@ -371,12 +371,12 @@ async function markNotificationRead(id) {
 
 async function markAllNotificationsRead(role) {
     try {
-        const res = await fetch(`http://localhost:5000/api/notifications?userId=${currentUser.id}&role=${role}`);
+        const res = await fetch(`/api/notifications?userId=${currentUser.id}&role=${role}`);
         const data = await res.json();
 
         for (const n of data) {
             if (!n.is_read) {
-                await fetch(`http://localhost:5000/api/notifications/${n.id}/read`, { method: 'PUT' });
+                await fetch(`/api/notifications/${n.id}/read`, { method: 'PUT' });
             }
         }
         fetchNotifications();
@@ -390,7 +390,7 @@ function loadMenu() {
     const menuGrid = document.getElementById('menuGrid');
     menuGrid.innerHTML = 'Loading menu...';
 
-    fetch('http://localhost:5000/api/menu')
+    fetch('/api/menu')
         .then(res => res.json())
         .then(data => {
             menuItems = data || [];
@@ -439,7 +439,7 @@ function renderMenu() {
                 <div class="menu-item-category">${item.category || 'Uncategorized'}</div>
                 <div style="margin-bottom:8px; font-size:13px; color:#999;">Calories: ${item.calories || 0} kcal</div>
                 <div class="menu-item-footer">
-                    <span class="menu-item-price">₹${item.price}</span>
+                    <span class="menu-item-price">â‚¹${item.price}</span>
                     <span style="font-size:12px; color:${item.is_available ? '#2ecc71' : '#e74c3c'}; margin-left:10px;">${item.is_available ? 'Available' : 'Disabled'}</span>
                 </div>
                 ${controlsHtml}
@@ -448,7 +448,7 @@ function renderMenu() {
     });
 }
 function loadPrediction() {
-    fetch("http://localhost:5000/api/prediction")
+    fetch("/api/prediction")
         .then(res => res.json())
         .then(data => {
             document.getElementById("crowdLevel").innerText = data.currentCrowd || data.crowd_level || "Low";
@@ -519,7 +519,7 @@ function applyRedeemPoints() {
         return;
     }
 
-    fetch(`http://localhost:5000/api/users/${currentUser.id}/loyalty`)
+    fetch(`/api/users/${currentUser.id}/loyalty`)
         .then(res => res.json())
         .then(data => {
             const available = data.loyaltyPoints || 0;
@@ -530,7 +530,7 @@ function applyRedeemPoints() {
             }
 
             redeemPoints = requested;
-            document.getElementById('loyaltyAppliedMsg').textContent = `Redeem ${redeemPoints} points for ₹${redeemPoints} discount`;
+            document.getElementById('loyaltyAppliedMsg').textContent = `Redeem ${redeemPoints} points for â‚¹${redeemPoints} discount`;
         })
         .catch(err => {
             console.error(err);
@@ -562,10 +562,10 @@ function renderCart() {
         html += `
         <div>
             ${i.name} x${i.quantity} 
-            - ₹${i.price * i.quantity}
+            - â‚¹${i.price * i.quantity}
             <br>
             <span style="font-size:12px;color:#ff5722;">
-                🔥 ${i.calories || 0} kcal each
+                ðŸ”¥ ${i.calories || 0} kcal each
             </span>
         </div>
         `;
@@ -573,10 +573,10 @@ function renderCart() {
 
     html += `
         <hr>
-        <b>Total ₹${total}</b>
+        <b>Total â‚¹${total}</b>
         <br>
         <b style="color:#ff5722;">
-            🔥 Total Calories: ${totalCalories} kcal
+            ðŸ”¥ Total Calories: ${totalCalories} kcal
         </b>
     `;
 
@@ -615,7 +615,7 @@ function displayOrders(orders) {
 
             <p><b>Items:</b> ${order.items_list}</p>
 
-            <p><b>Total:</b> ₹${order.total_amount}</p>
+            <p><b>Total:</b> â‚¹${order.total_amount}</p>
 
             <p><b>Status:</b> 
                 <span class="status ${order.status}">
@@ -667,7 +667,7 @@ function loadMyOrders() {
         return;
     }
 
-    fetch(`http://localhost:5000/api/orders/my-orders?userId=${currentUser.id}`)
+    fetch(`/api/orders/my-orders?userId=${currentUser.id}`)
     .then(res => res.json())
     .then(data => {
         console.log("Orders:", data);
@@ -736,7 +736,7 @@ async function confirmPaymentNow() {
 
     if (selectedPaymentMethod === 'demo_online' && !window._demoOutcome) {
         document.getElementById('paymentModal').classList.remove('show');
-        document.getElementById('demoPaymentAmount').textContent = `₹${total.toFixed(2)}`;
+        document.getElementById('demoPaymentAmount').textContent = `â‚¹${total.toFixed(2)}`;
         document.getElementById('demoPaymentModal').classList.add('show');
         return;
     }
@@ -756,7 +756,7 @@ async function confirmPaymentNow() {
     isPlacingOrder = true;
 
     try {
-        const response = await fetch('http://localhost:5000/api/orders', {
+        const response = await fetch('/api/orders', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
@@ -883,12 +883,12 @@ function showNotification(msg) {
 
 function loadWallet() {
     if (!currentUser?.id) return;
-    fetch(`http://localhost:5000/api/wallet/${currentUser.id}`)
+    fetch(`/api/wallet/${currentUser.id}`)
         .then(r => r.json())
         .then(data => {
             const balEl = document.getElementById('walletBalanceDisplay');
             const listEl = document.getElementById('walletTransactionsList');
-            if (balEl) balEl.textContent = `₹${Number(data.balance || 0).toFixed(2)}`;
+            if (balEl) balEl.textContent = `â‚¹${Number(data.balance || 0).toFixed(2)}`;
             if (!listEl) return;
             const txs = data.transactions || [];
             if (txs.length === 0) {
@@ -899,10 +899,10 @@ function loadWallet() {
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;">
                     <div>
                         <div style="font-weight:600;">${tx.description || tx.tx_type}</div>
-                        <div style="font-size:12px;color:#888;">${tx.created_at || ''} • Status: ${tx.status}</div>
+                        <div style="font-size:12px;color:#888;">${tx.created_at || ''} â€¢ Status: ${tx.status}</div>
                     </div>
                     <div style="font-weight:700;color:${tx.tx_type === 'debit' ? '#e74c3c' : '#2ecc71'};">
-                        ${tx.tx_type === 'debit' ? '-' : '+'}₹${Number(tx.amount).toFixed(2)}
+                        ${tx.tx_type === 'debit' ? '-' : '+'}â‚¹${Number(tx.amount).toFixed(2)}
                     </div>
                 </div>
             `).join('');
@@ -920,7 +920,7 @@ function topupWallet() {
     }
     isToppingUp = true;
     const refId = `topup_${currentUser.id}_${Date.now()}`;
-    fetch('http://localhost:5000/api/wallet/topup', {
+    fetch('/api/wallet/topup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId: currentUser.id, amount, referenceId: refId })
@@ -946,7 +946,7 @@ function submitDemoPayment(outcome) {
 }
 
 function payWithRazorpay(orderId, amount) {
-    fetch('http://localhost:5000/api/razorpay/order', {
+    fetch('/api/razorpay/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount, orderId, userId: currentUser?.id })
@@ -965,7 +965,7 @@ function payWithRazorpay(orderId, amount) {
             description: `Order #${orderId}`,
             order_id: data.id,
             handler: function (response) {
-                fetch('http://localhost:5000/api/razorpay/verify', {
+                fetch('/api/razorpay/verify', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({

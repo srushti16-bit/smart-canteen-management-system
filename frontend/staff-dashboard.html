@@ -914,7 +914,7 @@
             if (!currentUser?.id) return;
 
             try {
-                const res = await fetch(`http://localhost:5000/api/notifications?role=staff`);
+                const res = await fetch(`/api/notifications?role=staff`);
                 const data = await res.json();
                 const unread = data.filter(n => n.is_read === 0).length;
                 document.getElementById('staffNotifCount').textContent = unread || '';
@@ -934,7 +934,7 @@
 
         async function loadNotificationList(role) {
             try {
-                const res = await fetch(`http://localhost:5000/api/notifications?role=${role}`);
+                const res = await fetch(`/api/notifications?role=${role}`);
                 const data = await res.json();
                 const list = document.getElementById('notificationsList');
                 list.innerHTML = '';
@@ -966,7 +966,7 @@
 
         async function markNotificationRead(id) {
             try {
-                await fetch(`http://localhost:5000/api/notifications/${id}/read`, { method: 'PUT' });
+                await fetch(`/api/notifications/${id}/read`, { method: 'PUT' });
                 fetchNotifications();
             } catch (err) {
                 console.error('Unable to mark notification read', err);
@@ -975,11 +975,11 @@
 
         async function markAllNotificationsRead(role) {
             try {
-                const res = await fetch(`http://localhost:5000/api/notifications?role=${role}`);
+                const res = await fetch(`/api/notifications?role=${role}`);
                 const data = await res.json();
 
                 for (const n of data) {
-                    if (!n.is_read) await fetch(`http://localhost:5000/api/notifications/${n.id}/read`, { method: 'PUT' });
+                    if (!n.is_read) await fetch(`/api/notifications/${n.id}/read`, { method: 'PUT' });
                 }
                 fetchNotifications();
                 loadNotificationList(role);
@@ -1008,7 +1008,7 @@
             let fetched = [];
             if (token) {
                 try {
-                    const res = await fetch('http://localhost:5000/api/staff/orders', { headers: { 'Authorization': `Bearer ${token}` } });
+                    const res = await fetch('/api/staff/orders', { headers: { 'Authorization': `Bearer ${token}` } });
                     fetched = await res.json();
                 } catch (e) {
                     console.error('Failed to fetch orders from API', e);
@@ -1084,7 +1084,7 @@
 
 const token = localStorage.getItem("token");
 
-fetch(`http://localhost:5000/api/staff/orders/${orderId}`,{
+fetch(`/api/staff/orders/${orderId}`,{
 method:"PUT",
 headers:{
 "Content-Type":"application/json",
@@ -1121,7 +1121,7 @@ showNotification("Failed to update status");
         
 function loadMenuItems() {
 
-fetch("http://localhost:5000/api/staff/menu-items")
+fetch("/api/staff/menu-items")
 .then(res => res.json())
 .then(data => {
 
@@ -1185,7 +1185,7 @@ function updateItem(id){
         is_available: Number(item.is_available || 1)
     };
 
-    fetch(`http://localhost:5000/api/staff/menu-items/${id}`,{
+    fetch(`/api/staff/menu-items/${id}`,{
         method:"PUT",
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify(payload)
@@ -1204,7 +1204,7 @@ function updateItem(id){
 }
 
 function toggleAvailability(id, newStatus){
-    fetch(`http://localhost:5000/api/staff/menu-items/${id}/availability`, {
+    fetch(`/api/staff/menu-items/${id}/availability`, {
         method: 'PUT',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({ is_available: newStatus })
@@ -1223,7 +1223,7 @@ function toggleAvailability(id, newStatus){
 
 function deleteItem(id){
 
-    fetch(`http://localhost:5000/api/staff/menu-items/${id}`, { method: 'DELETE' })
+    fetch(`/api/staff/menu-items/${id}`, { method: 'DELETE' })
         .then(res => res.json())
         .then(() => {
             showNotification('Deleted');
@@ -1305,7 +1305,7 @@ function deleteItem(id){
 
             if (!item) return;
 
-            fetch(`http://localhost:5000/api/staff/inventory/${itemId}`, {
+            fetch(`/api/staff/inventory/${itemId}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -1361,7 +1361,7 @@ function addItem(){
         is_available: 1
     };
 
-    fetch("http://localhost:5000/api/staff/menu-items", {
+    fetch("/api/staff/menu-items", {
         method:"POST",
         headers:{"Content-Type":"application/json"},
         body: JSON.stringify(payload)
@@ -1382,7 +1382,7 @@ function addItem(){
 
 function loadDailySales() {
 
-fetch("http://localhost:5000/api/staff/daily-sales")
+fetch("/api/staff/daily-sales")
 
 .then(response => response.json())
 
@@ -1442,7 +1442,7 @@ document.getElementById("dailySalesContainer").innerHTML =
     try {
 
         const res1 = await fetch(
-            "http://localhost:5000/api/staff/popular-items"
+            "/api/staff/popular-items"
         );
 
         const popularData = await res1.json();
@@ -1500,7 +1500,7 @@ document.getElementById("dailySalesContainer").innerHTML =
     try {
 
         const res2 = await fetch(
-            "http://localhost:5000/api/staff/sales-by-category"
+            "/api/staff/sales-by-category"
         );
 
         const categoryData = await res2.json();
@@ -1550,7 +1550,7 @@ document.getElementById("dailySalesContainer").innerHTML =
     try {
 
         const res3 = await fetch(
-            "http://localhost:5000/api/staff/peak-hours"
+            "/api/staff/peak-hours"
         );
 
         const peakData = await res3.json();
@@ -1655,7 +1655,7 @@ document.getElementById("dailySalesContainer").innerHTML =
                 showNotification('Enter a valid restock quantity');
                 return;
             }
-            fetch(`http://localhost:5000/api/staff/inventory/${itemId}`, {
+            fetch(`/api/staff/inventory/${itemId}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -1691,7 +1691,7 @@ document.getElementById("dailySalesContainer").innerHTML =
 
         // Live prediction polling for staff dashboard
         function fetchStaffPrediction() {
-            fetch('http://localhost:5000/api/staff/crowd-analytics').then(r => r.json()).then(res => {
+            fetch('/api/staff/crowd-analytics').then(r => r.json()).then(res => {
                 const data = res.live || res;
                 if (data) {
                     document.getElementById('crowdLevelStaff').textContent = data.currentCrowd || 'Low';
@@ -1712,7 +1712,7 @@ document.getElementById("dailySalesContainer").innerHTML =
         }
 
         function retrainCrowdModel() {
-            fetch('http://localhost:5000/api/ml/retrain', { method: 'POST' })
+            fetch('/api/ml/retrain', { method: 'POST' })
                 .then(r => r.json())
                 .then(res => {
                     showNotification(res.trained ? 'ML model retrained successfully!' : (res.reason || 'Insufficient data for training'));
@@ -1827,7 +1827,7 @@ function startScanner(){
                 return;
             }
             
-            fetch('http://localhost:5000/api/staff/verify-qr', {
+            fetch('/api/staff/verify-qr', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

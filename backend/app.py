@@ -1,6 +1,6 @@
 # Main Flask Application
 # File: backend/app.py
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
@@ -24,6 +24,7 @@ CORS(app, resources={r"/api/*": {"origins": "*"}}) # Enable CORS for frontend to
 # Configuration
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'dev-secret-key-change-in-production')
 app.config['DATABASE'] = os.path.join(os.path.dirname(__file__), '..', 'database', 'canteen.db')
+FRONTEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'frontend'))
 
 RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID', '')
 RAZORPAY_KEY_SECRET = os.getenv('RAZORPAY_KEY_SECRET', '')
@@ -1675,18 +1676,13 @@ def health_check():
 
 @app.route('/', methods=['GET'])
 def home():
-    """Home route"""
-    return jsonify({
-        'message': 'Smart Canteen API',
-        'version': '1.0.0',
-        'endpoints': {
-            'auth': ['/api/register', '/api/login'],
-            'menu': ['/api/menu'],
-            'orders': ['/api/orders', '/api/orders/my-orders'],
-            'staff': ['/api/staff/orders', '/api/staff/inventory', '/api/staff/analytics'],
-            'prediction': ['/api/prediction']
-        }
-    }), 200
+    """Serve frontend index.html"""
+    return send_from_directory(FRONTEND_DIR, 'index.html')
+
+@app.route('/<path:filename>', methods=['GET'])
+def serve_frontend(filename):
+    """Serve static frontend files (HTML, CSS, JS, images)"""
+    return send_from_directory(FRONTEND_DIR, filename)
 
 # Error handlers
 @app.errorhandler(404)
